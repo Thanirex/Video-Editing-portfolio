@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thaneesh Varma | Film it. feel it. edit it.</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Glass Distortion Filter -->
+    <svg style="display: none; position: absolute;">
+        <defs>
+            <filter id="glass-distortion" x="0%" y="0%" width="100%" height="100%" filterUnits="objectBoundingBox">
+                <feTurbulence type="fractalNoise" baseFrequency="0.001 0.005" numOctaves="1" seed="17" result="turbulence" />
+                <feComponentTransfer in="turbulence" result="mapped">
+                    <feFuncR type="gamma" amplitude="1" exponent="10" offset="0.5" />
+                    <feFuncG type="gamma" amplitude="0" exponent="1" offset="0" />
+                    <feFuncB type="gamma" amplitude="0" exponent="1" offset="0.5" />
+                </feComponentTransfer>
+                <feGaussianBlur in="turbulence" stdDeviation="3" result="softMap" />
+                <feSpecularLighting in="softMap" surfaceScale="5" specularConstant="1" specularExponent="100" lightingColor="white" result="specLight">
+                    <fePointLight x="-200" y="-200" z="300" />
+                </feSpecularLighting>
+                <feComposite in="specLight" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="litImage" />
+                <feDisplacementMap in="SourceGraphic" in2="softMap" scale="200" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+            <!-- Blob Shape Clip Path -->
+            <clipPath id="blob-shape-profile" clipPathUnits="objectBoundingBox">
+                <path id="blob-path-profile" class="animate-blob-path-profile" d="M0.81,0.56 C0.84,0.73 0.69,0.88 0.52,0.92 C0.35,0.96 0.17,0.85 0.09,0.68 C0.01,0.51 0.07,0.3 0.23,0.19 C0.39,0.08 0.61,0.11 0.72,0.26 C0.8,0.37 0.78,0.47 0.81,0.56 Z"></path>
+            </clipPath>
+        </defs>
+    </svg>
+</head>
+<body>
+    <!-- Noise Overlay -->
+    <div class="noise-overlay"></div>
+
+    <!-- Cinematic Vignette Overlay -->
+    <div class="vignette"></div>
+
+    <!-- Japanese Particles Background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <span class="japanese-text">サニレックス</span>
+            <span class="logo-text">THANIREX</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">HOME</a></li>
+            <li><a href="#about">ABOUT</a></li>
+            <li><a href="#portfolio">PORTFOLIO</a></li>
+            <li><a href="#contact">CONTACT</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <!-- Inverted Cursor -->
+        <div id="inverted-cursor" class="inverted-cursor"></div>
+        
+        <div class="hero-content">
+            <div class="profile-container animated-blob-container">
+                <div class="profile-glow"></div>
+                <div class="profile-blob-wrapper">
+                    <img src="Inventory/Profile picture.png" alt="Thaneesh Varma" class="profile-pic animated-blob-image">
+                </div>
+            </div>
+            <h1 class="hero-title thunder-font cursor-interactive">
+                <span class="glitch" data-text="THANEESH VARMA">THANEESH VARMA</span>
+            </h1>
+            <p class="hero-subtitle august-font">THANIREX</p>
+            <p class="hero-tagline august-font">Film it. feel it. edit it.</p>
+            <div class="cta-buttons">
+                <a href="#portfolio" class="btn-glass primary">
+                    <span class="btn-content">VIEW WORKS</span>
+                </a>
+                <a href="#contact" class="btn-glass secondary">
+                    <span class="btn-content">GET IN TOUCH</span>
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-number august-font">01</span>
+                <h2 class="section-title thunder-font">ABOUT ME</h2>
+            </div>
+            <div class="about-content">
+                <div class="glass-card about-card">
+                    <p class="about-text august-font">
+                        Hey there, I am a video editor, filmmaker, and AI engineer passionate about blending storytelling with technology.
+                        From cinematic cuts to AI-driven post production, I craft visuals that not only look good but feel real.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-number august-font">02</span>
+                <h2 class="section-title thunder-font">MY WORKS</h2>
+            </div>
+
+            <!-- YouTube Highlights -->
+            <div class="portfolio-category">
+                <h3 class="category-title thunder-font">FEATURED VIDEOS</h3>
+                <div class="video-grid">
+                    <div class="glass-card video-card">
+                        <div class="video-wrapper">
+                            <iframe src="https://www.youtube.com/embed/iV8sZ38FpAg?rel=0&showinfo=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                        <h4 class="august-font">Is the Soul Just a Self-Learning Algorithm?</h4>
+                        <p class="video-desc">Hinduism Meets AI</p>
+                    </div>
+                    <div class="glass-card video-card">
+                        <div class="video-wrapper">
+                            <iframe src="https://www.youtube.com/embed/000uv0KkogQ?rel=0&showinfo=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                        <h4 class="august-font">Age 21 is weird.</h4>
+                    </div>
+                    <div class="glass-card video-card">
+                        <div class="video-wrapper">
+                            <iframe src="https://www.youtube.com/embed/_qmm46LD9cU?rel=0&showinfo=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                        <h4 class="august-font">Featured Video</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Short Films -->
+            <div class="portfolio-category">
+                <h3 class="category-title thunder-font">SHORT FILMS</h3>
+                <div class="video-grid">
+                    <div class="glass-card video-card">
+                        <div class="video-wrapper">
+                            <iframe src="https://www.youtube.com/embed/Iyq8DS9ArVw?rel=0&showinfo=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                        <h4 class="august-font">Utsavam Short Film</h4>
+                    </div>
+                    <div class="glass-card video-card">
+                        <div class="video-wrapper">
+                            <iframe src="https://www.youtube.com/embed/kTS2-21Y8H0?rel=0&showinfo=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                        <h4 class="august-font">Playlist 2023</h4>
+                    </div>
+                    <div class="glass-card video-card">
+                        <div class="video-wrapper">
+                            <iframe src="https://www.youtube.com/embed/gbpF0dgtotg?rel=0&showinfo=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                        <h4 class="august-font">Echo Telugu Shortfilm</h4>
+                    </div>
+                    <div class="glass-card video-card">
+                        <div class="video-wrapper">
+                            <iframe src="https://www.youtube.com/embed/v8Q9lQ8rwaQ?rel=0&showinfo=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                        <h4 class="august-font">Utsavam Production</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trailers -->
+            <div class="portfolio-category">
+                <h3 class="category-title thunder-font">TRAILERS</h3>
+                <div class="video-grid">
+                    <div class="glass-card video-card">
+                        <div class="video-wrapper">
+                            <iframe src="https://www.youtube.com/embed/7f5jK4JchqU?rel=0&showinfo=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                    </div>
+                    <div class="glass-card video-card">
+                        <div class="video-wrapper">
+                            <iframe src="https://www.youtube.com/embed/X_c5w1DN5cw?rel=0&showinfo=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                    </div>
+                    <div class="glass-card video-card">
+                        <div class="video-wrapper">
+                            <iframe src="https://www.youtube.com/embed/vw_5ojxA2uY?rel=0&showinfo=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                    </div>
+                    <div class="glass-card video-card">
+                        <div class="video-wrapper">
+                            <iframe src="https://www.youtube.com/embed/Ap-cCk8oxgE?rel=0&showinfo=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instagram Reels -->
+            <div class="portfolio-category">
+                <h3 class="category-title thunder-font">INSTAGRAM REELS</h3>
+                <div class="reels-grid">
+                    <a href="https://www.instagram.com/reel/DPgLWG5Cath/" target="_blank" class="glass-card reel-card" data-reel-id="DPgLWG5Cath" data-reel-url="https://www.instagram.com/reel/DPgLWG5Cath/">
+                        <div class="reel-thumbnail">
+                            <div class="reel-placeholder">Loading...</div>
+                        </div>
+                        <span class="reel-overlay">VIEW ON INSTAGRAM</span>
+                    </a>
+                    <a href="https://www.instagram.com/reel/DOH49C2CYmL/" target="_blank" class="glass-card reel-card" data-reel-id="DOH49C2CYmL" data-reel-url="https://www.instagram.com/reel/DOH49C2CYmL/">
+                        <div class="reel-thumbnail">
+                            <div class="reel-placeholder">Loading...</div>
+                        </div>
+                        <span class="reel-overlay">VIEW ON INSTAGRAM</span>
+                    </a>
+                    <a href="https://www.instagram.com/reel/DO3ZEmKiVXj/" target="_blank" class="glass-card reel-card" data-reel-id="DO3ZEmKiVXj" data-reel-url="https://www.instagram.com/reel/DO3ZEmKiVXj/">
+                        <div class="reel-thumbnail">
+                            <div class="reel-placeholder">Loading...</div>
+                        </div>
+                        <span class="reel-overlay">VIEW ON INSTAGRAM</span>
+                    </a>
+                    <a href="https://www.instagram.com/p/C1E8lPrBDVc/" target="_blank" class="glass-card reel-card" data-reel-id="C1E8lPrBDVc" data-reel-url="https://www.instagram.com/p/C1E8lPrBDVc/">
+                        <div class="reel-thumbnail">
+                            <div class="reel-placeholder">Loading...</div>
+                        </div>
+                        <span class="reel-overlay">VIEW ON INSTAGRAM</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Social Links -->
+            <div class="social-links-section">
+                <h3 class="category-title thunder-font">WANT TO CHECK MORE?</h3>
+                <div class="social-grid">
+                    <a href="https://www.youtube.com/c/ThaniRex" target="_blank" class="glass-card social-card">
+                        <img src="Inventory/Thanirex logo.jpg" alt="Thanirex Logo" class="social-logo">
+                        <span class="social-name august-font">Personal Channel</span>
+                    </a>
+                    <a href="https://www.youtube.com/@utsavamcrew" target="_blank" class="glass-card social-card">
+                        <img src="Inventory/Utsavam Logo.jpg" alt="Utsavam Logo" class="social-logo">
+                        <span class="social-name august-font">Production Channel</span>
+                    </a>
+                    <a href="https://www.instagram.com/thani.mp4/" target="_blank" class="glass-card social-card">
+                        <svg class="social-logo instagram-logo" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                        <span class="social-name august-font">Instagram</span>
+                    </a>
+                    <a href="https://drive.google.com/drive/folders/1hfXXulSRZ03ShLzHekBpHgc6qacN3bd_?usp=sharing" target="_blank" class="glass-card social-card">
+                        <svg class="social-logo drive-logo" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M7.71 2.5L1.15 12l6.56 9.5h8.56l6.56-9.5L16.27 2.5H7.71zm.86 1.5h7.16l5.23 9.5-5.23 9.5H8.57L3.34 13.5 8.57 4h.01z"/>
+                        </svg>
+                        <span class="social-name august-font">Portfolio Drive</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-number august-font">03</span>
+                <h2 class="section-title thunder-font">LET'S WORK TOGETHER</h2>
+            </div>
+            <div class="contact-content">
+                <div class="glass-card contact-card">
+                    <form id="contact-form" class="contact-form">
+                        <div class="form-group">
+                            <input type="text" name="user_name" placeholder="YOUR NAME" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="user_email" placeholder="YOUR EMAIL" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" placeholder="YOUR MESSAGE" rows="6" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-glass submit-btn thunder-font">
+                            <span class="btn-text">SEND MESSAGE</span>
+                            <span class="btn-japanese">送信</span>
+                        </button>
+                        <div id="form-status" class="form-status august-font"></div>
+                    </form>
+                    <div class="contact-info">
+                        <p class="august-font">Or reach me directly at:</p>
+                        <a href="mailto:varmathaneesh1209@gmail.com" class="email-link thunder-font">varmathaneesh1209@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="august-font">© 2025 Thaneesh Varma (Thanirex). Crafted with passion.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
